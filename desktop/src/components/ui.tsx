@@ -4,19 +4,18 @@ import { X, Search, Loader2, CheckCircle2, AlertTriangle, Info } from 'lucide-re
 import { useToasts } from '../lib/app'
 import { sdg } from '../lib/format'
 import { EmptyArt } from './art'
+import appIcon from '../assets/app-icon.png'
 
 export function Logo({ size = 40, glow = false }: { size?: number; glow?: boolean }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 256 256" className={glow ? 'drop-shadow-[0_0_18px_rgba(255,122,26,.45)]' : ''}>
-      <defs>
-        <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1C1C21" /><stop offset="1" stopColor="#070708" /></linearGradient>
-        <linearGradient id="lg-w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFB066" /><stop offset=".55" stopColor="#FF7A1A" /><stop offset="1" stopColor="#E8530A" /></linearGradient>
-      </defs>
-      <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#lg-bg)" />
-      <rect x="8.5" y="8.5" width="239" height="239" rx="55.5" fill="none" stroke="#FF7A1A" strokeOpacity=".35" />
-      <path d="M52 78 L88 186 L128 104 L168 186 L204 78" fill="none" stroke="url(#lg-w)" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="128" cy="56" r="13" fill="#FF7A1A" />
-    </svg>
+    <img
+      src={appIcon}
+      width={size}
+      height={size}
+      alt="Wali Plaza"
+      className={glow ? 'drop-shadow-[0_0_18px_rgba(255,122,26,.45)]' : ''}
+      style={{ borderRadius: size * 0.22, objectFit: 'contain' }}
+    />
   )
 }
 
